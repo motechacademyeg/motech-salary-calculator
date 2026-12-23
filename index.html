@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة راتب صافي — تأمين وضريبة خطوة بخطوة | مو تك</title>
+<meta name="description" content="احسب صافي راتبك: تأمين اجتماعي وضريبة تصاعدية وإعفاء، بنسب ظاهرة وقابلة للتعديل — في المتصفح، من غير سيرفر.">
+<style>
+  :root { --ink:#12171f; --muted:#5d6b7d; --line:#dfe5ec; --bg:#eef1f5; --card:#fff; --brand:#0f7a5f; --brand-soft:#e6f4ef; --warn:#8a5a00; --warn-bg:#fff6e5; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif; line-height:1.7; }
+  header.bar { display:flex; align-items:center; gap:12px; padding:16px 20px; max-width:1080px; margin:0 auto; }
+  .mark { width:40px; height:40px; border-radius:12px; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; }
+  header h1 { font-size:19px; margin:0; }
+  header p { margin:0; font-size:12.5px; color:var(--muted); }
+  .layout { max-width:1080px; margin:0 auto; padding:0 20px 40px; display:grid; gap:18px; grid-template-columns:minmax(0,1fr); }
+  @media (min-width:900px) { .layout { grid-template-columns:minmax(0,420px) minmax(0,1fr); align-items:start; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; min-width:0; }
+  .card h2 { font-size:15px; margin:0 0 10px; }
+  label { display:block; font-size:12.5px; color:var(--muted); margin:10px 0 4px; }
+  input, select, textarea { width:100%; font:inherit; font-size:13.5px; padding:9px 11px; border:1px solid var(--line); border-radius:10px; background:#fbfcfd; color:var(--ink); }
+  textarea { min-height:130px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; direction:ltr; text-align:left; }
+  .row2 { display:grid; gap:10px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .row3 { display:grid; gap:10px; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  @media (max-width:560px) { .row3 { grid-template-columns:minmax(0,1fr); } }
+  .big { background:var(--brand-soft); border-radius:14px; padding:14px 16px; margin-bottom:12px; }
+  .big .label { font-size:12.5px; color:#3d6a5c; }
+  .big .value { font-size:28px; font-weight:700; color:var(--brand); line-height:1.3; }
+  .big .sub { font-size:12.5px; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:6px 4px; border-bottom:1px solid #eef2f6; text-align:right; }
+  th { font-size:11.5px; color:var(--muted); font-weight:600; }
+  td.num, th.num { text-align:left; white-space:nowrap; }
+  .note { background:var(--warn-bg); color:var(--warn); border-radius:10px; padding:10px 12px; font-size:12.5px; margin-top:12px; }
+  .hint { font-size:12.5px; color:var(--muted); margin:8px 0 0; }
+  .error { color:#b42318; font-size:13px; margin:8px 0 0; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .chip { font-size:11.5px; background:#f0f4f8; border-radius:6px; padding:2px 8px; color:#3d4a57; }
+  footer.site { max-width:1080px; margin:0 auto; padding:0 20px 40px; font-size:12.5px; color:var(--muted); text-align:center; }
+  footer.site a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="mark">م</div>
+  <div>
+    <h1>حاسبة راتب صافي</h1>
+    <p>تأمين وضريبة تصاعدية وإعفاء — كل خطوة ظاهرة، وكل نسبة تقدر تعدّلها.</p>
+  </div>
+</header>
+
+<div class="layout">
+  <div class="card">
+    <h2>بياناتك</h2>
+
+    <div class="row2">
+      <div>
+        <label for="gross">الراتب الإجمالي</label>
+        <input type="number" id="gross" min="0" step="100" value="10000">
+      </div>
+      <div>
+        <label for="period">شهري ولا سنوي</label>
+        <select id="period">
+          <option value="monthly" selected>شهري</option>
+          <option value="yearly">سنوي</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="insurance-rate">نسبة التأمين %</label>
+        <input type="number" id="insurance-rate" min="0" max="100" step="0.5" value="11">
+      </div>
+      <div>
+        <label for="exemption">الإعفاء السنوي</label>
+        <input type="number" id="exemption" min="0" step="1000" value="20000">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="insurance-min">أقل وعاء تأميني (شهري)</label>
+        <input type="number" id="insurance-min" min="0" step="100" value="2000">
+      </div>
+      <div>
+        <label for="insurance-max">أعلى وعاء تأميني (شهري)</label>
+        <input type="number" id="insurance-max" min="0" step="100" value="12600">
+      </div>
+    </div>
+
+    <label for="extra">خصومات إضافية سنوية (لو فيه)</label>
+    <input type="number" id="extra" min="0" step="1000" value="0">
+
+    <label for="brackets">الشرائح الضريبية (سنوي) — كل سطر: حتى, النسبة</label>
+    <textarea id="brackets" spellcheck="false"></textarea>
+    <p class="hint">آخر سطر اكتب فيه ∞ للنسبة الأخيرة. الترتيب بيترتب تلقائيًا.</p>
+    <p class="error" id="error" hidden></p>
+  </div>
+
+  <div class="card">
+    <div class="big">
+      <div class="label">الصافي الشهري</div>
+      <div class="value" id="net-monthly">—</div>
+      <div class="sub" id="net-annual">—</div>
+    </div>
+
+    <table>
+      <tbody id="summary"></tbody>
+    </table>
+
+    <h2 style="margin-top:18px">الضريبة شريحة شريحة</h2>
+    <table>
+      <thead>
+        <tr><th>الشريحة</th><th class="num">المبلغ</th><th class="num">النسبة</th><th class="num">الضريبة</th></tr>
+      </thead>
+      <tbody id="brackets-body"></tbody>
+    </table>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="note">
+      الأرقام دي نتيجة الحساب بالنسب المكتوبة فوق، وهي <strong>قيم قابلة للتعديل</strong> مش نص قانوني.
+      القوانين والنسب بتتغير، راجع الأرقام الرسمية قبل ما تعتمد على النتيجة. دي مش استشارة ضريبية أو قانونية.
+    </div>
+  </div>
+</div>
+
+<footer class="site">أداة مجانية من مو تك · <a href="https://github.com/motechacademyeg">GitHub</a></footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
